@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'providers/note_provider.dart';
+import 'screens/home_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -9,15 +12,16 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Note App',
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Simple Note App'),
+    return ChangeNotifierProvider(
+      create: (_) => NoteProvider(),
+      child: MaterialApp(
+        title: 'Note App',
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          primarySwatch: Colors.amber,
+          useMaterial3: true,
         ),
-        body: const Center(
-          child: Text('Đang khởi tạo dự án...'),
-        ),
+        home: const HomePage(),
       ),
     );
   }
